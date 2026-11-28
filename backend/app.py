@@ -24,21 +24,21 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
+    # CORS Configuration
     CORS(
         app,
-        resources={
-            r"/api/.*": {
-                "origins": [
-                    "http://localhost:5500",
-                    "http://127.0.0.1:5500",
-                    "https://student-attendance-management-syste-sable.vercel.app",
-                ]
-            }
-        },
+        resources={r"/api/*": {"origins": "*"}},
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization"],
+        supports_credentials=False,
     )
+
+    # Database initialization
     db.init_app(app)
+
     register_error_handlers(app)
 
+    # Register API Blueprints
     app.register_blueprint(health_bp, url_prefix="/api")
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(students_bp, url_prefix="/api/students")
@@ -57,6 +57,6 @@ def create_app():
 
 app = create_app()
 
+
 if __name__ == "__main__":
-    # debug=True is for development only. Turn it off in production.
     app.run(host="127.0.0.1", port=5000, debug=True)
