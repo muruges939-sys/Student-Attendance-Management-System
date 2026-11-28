@@ -27,7 +27,7 @@ def create_app():
     # CORS Configuration
     CORS(
         app,
-        resources={r"/api/*": {"origins": "*"}},
+        resources={r"/api/.*": {"origins": "*"}},
         methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization"],
         supports_credentials=False,
