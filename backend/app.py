@@ -23,9 +23,11 @@ def create_app():
 
     app = Flask(__name__)
     app.config.from_object(Config)
+
     CORS(app, resources={r"/api/*": {"origins": [
         "http://localhost:5500",
         "http://127.0.0.1:5500",
+        "https://student-attendance-management-syste-sable.vercel.app",
     ]}})
 
     db.init_app(app)
